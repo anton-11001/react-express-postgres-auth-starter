@@ -1,10 +1,8 @@
 import type { NextFunction, Request, Response } from "express";
 
-import { STATUS_CODES } from "@/config/index.js";
+import { STATUS_CODES, logger } from "@/config/index.js";
 import { ApiError } from "@/errors/index.js";
 import { verifyAccessToken } from "@/utils/index.js";
-
-import { logger } from "@/config/index.js";
 
 export const authMiddleware = (
   request: Request,
@@ -32,14 +30,6 @@ export const authMiddleware = (
   }
 
   const payload = verifyAccessToken(parts[1]);
-
-  if (!payload) {
-    logger.error(
-      "Invalid access token. Token verification failed, possibly due to expiration or tampering.",
-    );
-
-    throw new ApiError(STATUS_CODES.UNAUTHORIZED, "Unauthorized");
-  }
 
   const isEmailInPayload =
     "email" in payload && typeof payload.email === "string";

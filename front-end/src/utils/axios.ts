@@ -6,7 +6,10 @@ import { CONFIG } from 'src/config-global';
 
 // ----------------------------------------------------------------------
 
-const axiosInstance = axios.create({ baseURL: CONFIG.site.serverUrl });
+const axiosInstance = axios.create({
+  baseURL: CONFIG.site.serverUrl,
+  withCredentials: true,
+});
 
 axiosInstance.interceptors.response.use(
   (response) => response,
@@ -38,8 +41,8 @@ export const endpoints = {
   calendar: '/api/calendar',
   auth: {
     me: '/api/auth/me',
-    signIn: '/api/auth/sign-in',
-    signUp: '/api/auth/sign-up',
+    signIn: '/api/auth/login',
+    signUp: '/api/auth/register',
   },
   mail: {
     list: '/api/mail/list',

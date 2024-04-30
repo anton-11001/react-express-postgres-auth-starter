@@ -23,13 +23,17 @@ import { Form, Field } from 'src/components/hook-form';
 import { signUp } from 'src/auth/context/jwt';
 import { useAuthContext } from 'src/auth/hooks';
 
+import { getErrorMessage } from './utils';
+
 // ----------------------------------------------------------------------
 
 export type SignUpSchemaType = zod.infer<typeof SignUpSchema>;
 
 export const SignUpSchema = zod.object({
-  firstName: zod.string().min(1, { message: 'First name is required!' }),
-  lastName: zod.string().min(1, { message: 'Last name is required!' }),
+  username: zod
+    .string()
+    .min(3, { message: 'Username must be at least 3 characters!' })
+    .max(32, { message: 'Username must be at most 32 characters!' }),
   email: zod
     .string()
     .min(1, { message: 'Email is required!' })
@@ -37,7 +41,8 @@ export const SignUpSchema = zod.object({
   password: zod
     .string()
     .min(1, { message: 'Password is required!' })
-    .min(6, { message: 'Password must be at least 6 characters!' }),
+    .min(8, { message: 'Password must be at least 8 characters!' })
+    .max(32, { message: 'Password must be at most 32 characters!' }),
 });
 
 // ----------------------------------------------------------------------
@@ -52,10 +57,9 @@ export function JwtSignUpView() {
   const [errorMsg, setErrorMsg] = useState('');
 
   const defaultValues = {
-    firstName: 'Hello',
-    lastName: 'Friend',
-    email: 'hello@gmail.com',
-    password: '@demo1',
+    username: '',
+    email: '',
+    password: '',
   };
 
   const methods = useForm<SignUpSchemaType>({
@@ -73,21 +77,20 @@ export function JwtSignUpView() {
       await signUp({
         email: data.email,
         password: data.password,
-        firstName: data.firstName,
-        lastName: data.lastName,
+        username: data.username,
       });
       await checkUserSession?.();
 
       router.refresh();
     } catch (error) {
       console.error(error);
-      setErrorMsg(error instanceof Error ? error.message : error);
+      setErrorMsg(getErrorMessage(error));
     }
   });
 
   const renderHead = (
     <Stack spacing={1.5} sx={{ mb: 5 }}>
-      <Typography variant="h5">Get started absolutely free</Typography>
+      <Typography variant="h5">Create an account to get started</Typography>
 
       <Stack direction="row" spacing={0.5}>
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
@@ -103,17 +106,14 @@ export function JwtSignUpView() {
 
   const renderForm = (
     <Stack spacing={3}>
-      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
-        <Field.Text name="firstName" label="First name" InputLabelProps={{ shrink: true }} />
-        <Field.Text name="lastName" label="Last name" InputLabelProps={{ shrink: true }} />
-      </Stack>
+      <Field.Text name="username" label="Username" InputLabelProps={{ shrink: true }} />
 
       <Field.Text name="email" label="Email address" InputLabelProps={{ shrink: true }} />
 
       <Field.Text
         name="password"
         label="Password"
-        placeholder="6+ characters"
+        placeholder="8-32 characters"
         type={password.value ? 'text' : 'password'}
         InputLabelProps={{ shrink: true }}
         InputProps={{
