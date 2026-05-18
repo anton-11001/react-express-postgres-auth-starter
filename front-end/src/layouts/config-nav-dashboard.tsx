@@ -46,7 +46,7 @@ export const navData = [
    * Overview
    */
   {
-    subheader: 'Overview 6.0.0',
+    subheader: 'Overview',
     items: [
       { title: 'One', path: paths.dashboard.root, icon: ICONS.dashboard },
       { title: 'Two', path: paths.dashboard.two, icon: ICONS.ecommerce },
