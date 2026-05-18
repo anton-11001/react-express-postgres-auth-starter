@@ -23,7 +23,6 @@ import { NavVertical } from './nav-vertical';
 import { NavHorizontal } from './nav-horizontal';
 import { _account } from '../config-nav-account';
 import { HeaderBase } from '../core/header-base';
-import { _workspaces } from '../config-nav-workspace';
 import { LayoutSection } from '../core/layout-section';
 import { navData as dashboardNavData } from '../config-nav-dashboard';
 
@@ -85,7 +84,6 @@ export function DashboardLayout({ sx, children, data }: DashboardLayoutProps) {
               ],
               account: _account,
               contacts: _contacts,
-              workspaces: _workspaces,
               notifications: _notifications,
             }}
             slotsDisplay={{
@@ -123,9 +121,6 @@ export function DashboardLayout({ sx, children, data }: DashboardLayoutProps) {
                     },
                     [theme.breakpoints.up(layoutQuery)]: {
                       height: 'var(--layout-nav-horizontal-height)',
-                    },
-                    [`& [data-slot="workspaces"]`]: {
-                      color: 'var(--layout-nav-text-primary-color)',
                     },
                     [`& [data-slot="logo"]`]: {
                       display: 'none',
