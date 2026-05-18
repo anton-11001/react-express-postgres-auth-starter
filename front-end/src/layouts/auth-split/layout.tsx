@@ -43,7 +43,6 @@ export function AuthSplitLayout({ sx, section, children }: AuthSplitLayoutProps)
             contacts: false,
             searchbar: false,
             menuButton: false,
-            notifications: false,
           }}
           slots={{
             topArea: (

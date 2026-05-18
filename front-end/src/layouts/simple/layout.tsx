@@ -39,7 +39,6 @@ export function SimpleLayout({ sx, children, content }: SimpleLayoutProps) {
             contacts: false,
             searchbar: false,
             menuButton: false,
-            notifications: false,
           }}
           slots={{
             topArea: (
