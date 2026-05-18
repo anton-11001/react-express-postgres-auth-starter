@@ -33,25 +33,6 @@ export const _addressBooks = [...Array(24)].map((_, index) => ({
 
 // ----------------------------------------------------------------------
 
-export const _contacts = [...Array(20)].map((_, index) => {
-  const status =
-    (index % 2 && 'online') || (index % 3 && 'offline') || (index % 4 && 'alway') || 'busy';
-
-  return {
-    id: _mock.id(index),
-    status,
-    role: _mock.role(index),
-    email: _mock.email(index),
-    name: _mock.fullName(index),
-    phoneNumber: _mock.phoneNumber(index),
-    lastActivity: _mock.time(index),
-    avatarUrl: _mock.image.avatar(index),
-    address: _mock.fullAddress(index),
-  };
-});
-
-// ----------------------------------------------------------------------
-
 export const _mapContact = [
   { latlng: [33, 65], address: _mock.fullAddress(1), phoneNumber: _mock.phoneNumber(1) },
   { latlng: [-12.5, 18.5], address: _mock.fullAddress(2), phoneNumber: _mock.phoneNumber(2) },

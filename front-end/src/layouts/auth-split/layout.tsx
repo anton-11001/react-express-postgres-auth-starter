@@ -40,7 +40,6 @@ export function AuthSplitLayout({ sx, section, children }: AuthSplitLayoutProps)
             signIn: false,
             account: false,
             purchase: false,
-            contacts: false,
             searchbar: false,
             menuButton: false,
           }}

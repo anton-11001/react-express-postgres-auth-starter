@@ -14,11 +14,9 @@ import { MenuButton } from '../components/menu-button';
 import { SignInButton } from '../components/sign-in-button';
 import { AccountDrawer } from '../components/account-drawer';
 import { SettingsButton } from '../components/settings-button';
-import { ContactsPopover } from '../components/contacts-popover';
 
 import type { HeaderSectionProps } from './header-section';
 import type { AccountDrawerProps } from '../components/account-drawer';
-import type { ContactsPopoverProps } from '../components/contacts-popover';
 
 // ----------------------------------------------------------------------
 
@@ -54,7 +52,6 @@ export type HeaderBaseProps = HeaderSectionProps & {
   data?: {
     nav?: NavSectionProps['data'];
     account?: AccountDrawerProps['data'];
-    contacts?: ContactsPopoverProps['data'];
   };
   slots?: {
     navMobile?: {
@@ -68,7 +65,6 @@ export type HeaderBaseProps = HeaderSectionProps & {
     helpLink?: boolean;
     settings?: boolean;
     purchase?: boolean;
-    contacts?: boolean;
     searchbar?: boolean;
     menuButton?: boolean;
   };
@@ -84,10 +80,8 @@ export function HeaderBase({
   slotsDisplay: {
     signIn = true,
     account = true,
-    helpLink = true,
     settings = true,
     purchase = true,
-    contacts = true,
     searchbar = true,
     menuButton = true,
   } = {},
@@ -138,9 +132,6 @@ export function HeaderBase({
             >
               {/* -- Searchbar -- */}
               {searchbar && <Searchbar data-slot="searchbar" data={data?.nav} />}
-
-              {/* -- Contacts popover -- */}
-              {contacts && <ContactsPopover data-slot="contacts" data={data?.contacts} />}
 
               {/* -- Settings button -- */}
               {settings && <SettingsButton data-slot="settings" />}
