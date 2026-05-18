@@ -35,7 +35,6 @@ export function SimpleLayout({ sx, children, content }: SimpleLayoutProps) {
           slotsDisplay={{
             signIn: false,
             account: false,
-            purchase: false,
             searchbar: false,
             menuButton: false,
           }}

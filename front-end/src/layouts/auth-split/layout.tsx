@@ -39,7 +39,6 @@ export function AuthSplitLayout({ sx, section, children }: AuthSplitLayoutProps)
           slotsDisplay={{
             signIn: false,
             account: false,
-            purchase: false,
             searchbar: false,
             menuButton: false,
           }}

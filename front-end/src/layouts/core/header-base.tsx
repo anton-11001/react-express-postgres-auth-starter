@@ -1,10 +1,7 @@
 import type { NavSectionProps } from 'src/components/nav-section';
 
 import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
 import { styled, useTheme } from '@mui/material/styles';
-
-import { paths } from 'src/routes/paths';
 
 import { Logo } from 'src/components/logo';
 
@@ -64,7 +61,6 @@ export type HeaderBaseProps = HeaderSectionProps & {
     account?: boolean;
     helpLink?: boolean;
     settings?: boolean;
-    purchase?: boolean;
     searchbar?: boolean;
     menuButton?: boolean;
   };
@@ -81,7 +77,6 @@ export function HeaderBase({
     signIn = true,
     account = true,
     settings = true,
-    purchase = true,
     searchbar = true,
     menuButton = true,
   } = {},
@@ -141,23 +136,6 @@ export function HeaderBase({
 
               {/* -- Sign in button -- */}
               {signIn && <SignInButton />}
-
-              {/* -- Purchase button -- */}
-              {purchase && (
-                <Button
-                  data-slot="purchase"
-                  variant="contained"
-                  rel="noopener"
-                  target="_blank"
-                  href={paths.minimalStore}
-                  sx={{
-                    display: 'none',
-                    [theme.breakpoints.up(layoutQuery)]: { display: 'inline-flex' },
-                  }}
-                >
-                  Purchase
-                </Button>
-              )}
             </Box>
 
             {slots?.rightAreaEnd}
