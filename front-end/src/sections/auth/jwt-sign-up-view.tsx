@@ -20,7 +20,7 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import { Iconify } from 'src/components/iconify';
 import { Form, Field } from 'src/components/hook-form';
 
-import { signUp } from 'src/auth/context/jwt';
+import { signUp } from 'src/auth/context';
 import { useAuthContext } from 'src/auth/hooks';
 
 import { getErrorMessage } from './utils';

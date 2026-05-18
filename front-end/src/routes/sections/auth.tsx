@@ -13,8 +13,8 @@ import { GuestGuard } from 'src/auth/guard';
  * Jwt
  *************************************** */
 const Jwt = {
-  SignInPage: lazy(() => import('src/pages/auth/jwt/sign-in')),
-  SignUpPage: lazy(() => import('src/pages/auth/jwt/sign-up')),
+  SignInPage: lazy(() => import('src/pages/auth/sign-in')),
+  SignUpPage: lazy(() => import('src/pages/auth/sign-up')),
 };
 
 const authJwt = {

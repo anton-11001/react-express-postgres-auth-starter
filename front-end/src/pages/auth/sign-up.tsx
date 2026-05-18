@@ -2,7 +2,7 @@ import { Helmet } from 'react-helmet-async';
 
 import { CONFIG } from 'src/config-global';
 
-import { JwtSignUpView } from 'src/sections/auth/jwt';
+import { JwtSignUpView } from 'src/sections/auth';
 
 // ----------------------------------------------------------------------
 
