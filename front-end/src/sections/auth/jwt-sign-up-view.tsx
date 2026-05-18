@@ -30,10 +30,14 @@ import { getErrorMessage } from './utils';
 export type SignUpSchemaType = zod.infer<typeof SignUpSchema>;
 
 export const SignUpSchema = zod.object({
-  username: zod
+  firstName: zod
     .string()
-    .min(3, { message: 'Username must be at least 3 characters!' })
-    .max(32, { message: 'Username must be at most 32 characters!' }),
+    .min(1, { message: 'First name is required!' })
+    .max(64, { message: 'First name must be at most 64 characters!' }),
+  lastName: zod
+    .string()
+    .min(1, { message: 'Last name is required!' })
+    .max(64, { message: 'Last name must be at most 64 characters!' }),
   email: zod
     .string()
     .min(1, { message: 'Email is required!' })
@@ -57,7 +61,8 @@ export function JwtSignUpView() {
   const [errorMsg, setErrorMsg] = useState('');
 
   const defaultValues = {
-    username: '',
+    firstName: '',
+    lastName: '',
     email: '',
     password: '',
   };
@@ -76,8 +81,9 @@ export function JwtSignUpView() {
     try {
       await signUp({
         email: data.email,
+        firstName: data.firstName,
+        lastName: data.lastName,
         password: data.password,
-        username: data.username,
       });
       await checkUserSession?.();
 
@@ -106,7 +112,11 @@ export function JwtSignUpView() {
 
   const renderForm = (
     <Stack spacing={3}>
-      <Field.Text name="username" label="Username" InputLabelProps={{ shrink: true }} />
+      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
+        <Field.Text name="firstName" label="First name" InputLabelProps={{ shrink: true }} />
+
+        <Field.Text name="lastName" label="Last name" InputLabelProps={{ shrink: true }} />
+      </Stack>
 
       <Field.Text name="email" label="Email address" InputLabelProps={{ shrink: true }} />
 

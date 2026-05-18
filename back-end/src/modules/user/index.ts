@@ -4,6 +4,5 @@ export {
   createUser,
   findUserByEmail,
   findUserById,
-  findUserByUsername,
 } from "./model/index.js";
 export type { CreateUserInput, UserRow } from "./types.js";

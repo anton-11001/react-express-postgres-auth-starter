@@ -10,8 +10,9 @@ export type SignInParams = {
 
 export type SignUpParams = {
   email: string;
+  firstName: string;
+  lastName: string;
   password: string;
-  username: string;
 };
 
 /** **************************************
@@ -39,11 +40,17 @@ export const signInWithPassword = async ({ email, password }: SignInParams): Pro
 /** **************************************
  * Sign up
  *************************************** */
-export const signUp = async ({ email, password, username }: SignUpParams): Promise<void> => {
+export const signUp = async ({
+  email,
+  firstName,
+  lastName,
+  password,
+}: SignUpParams): Promise<void> => {
   const params = {
     email,
+    firstName,
+    lastName,
     password,
-    username,
   };
 
   try {

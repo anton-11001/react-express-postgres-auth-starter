@@ -9,7 +9,7 @@ type DatabaseUserRow = Parameters<typeof mapUserRow>[0];
 export const findUserById = async (id: string): Promise<null | UserRow> => {
   const result = await databasePool.query<DatabaseUserRow>(
     `
-      SELECT id, email, username, password_hash, created_at, updated_at
+      SELECT id, email, first_name, last_name, password_hash, created_at, updated_at
       FROM users
       WHERE id = $1
       LIMIT 1

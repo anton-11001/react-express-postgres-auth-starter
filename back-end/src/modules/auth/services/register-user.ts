@@ -1,10 +1,6 @@
 import { STATUS_CODES } from "@/config/index.js";
 import { ApiError } from "@/errors/index.js";
-import {
-  createUser,
-  findUserByEmail,
-  findUserByUsername,
-} from "@/modules/user/index.js";
+import { createUser, findUserByEmail } from "@/modules/user/index.js";
 import { hashPassword } from "@/utils/index.js";
 
 import type { AuthResponse } from "../types.js";
@@ -23,18 +19,13 @@ export const registerUser = async (
     throw new ApiError(STATUS_CODES.CONFLICT, "Email is already used");
   }
 
-  const existingUsernameUser = await findUserByUsername(input.username);
-
-  if (existingUsernameUser !== null) {
-    throw new ApiError(STATUS_CODES.CONFLICT, "Username is already used");
-  }
-
   const passwordHash = await hashPassword(input.password);
 
   const user = await createUser({
     email,
+    firstName: input.firstName,
+    lastName: input.lastName,
     passwordHash,
-    username: input.username,
   });
 
   return createAuthResponse(user);

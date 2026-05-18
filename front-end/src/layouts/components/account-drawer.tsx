@@ -45,7 +45,9 @@ export function AccountDrawer({ data = [], sx, ...other }: AccountDrawerProps) {
 
   const { user } = useAuthContext();
 
-  const displayName = user?.displayName ?? user?.username ?? user?.email ?? '';
+  const fullName = [user?.firstName, user?.lastName].filter(Boolean).join(' ');
+
+  const displayName = user?.displayName || fullName || user?.email || '';
 
   const photoURL = user?.photoURL ?? '';
 

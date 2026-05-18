@@ -3,8 +3,9 @@ import { z } from "zod";
 export const registerSchema = z.object({
   body: z.object({
     email: z.string().email().toLowerCase(),
+    firstName: z.string().min(1).max(64),
+    lastName: z.string().min(1).max(64),
     password: z.string().min(8).max(32),
-    username: z.string().min(3).max(32),
   }),
   params: z.object({}).optional(),
   query: z.object({}).optional(),

@@ -77,7 +77,8 @@ CREATE EXTENSION IF NOT EXISTS pgcrypto;
 CREATE TABLE IF NOT EXISTS users (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   email TEXT NOT NULL UNIQUE,
-  username TEXT NOT NULL UNIQUE,
+  first_name TEXT NOT NULL,
+  last_name TEXT NOT NULL,
   password_hash TEXT NOT NULL,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
@@ -149,7 +150,8 @@ Request body:
 ```json
 {
   "email": "user@example.com",
-  "username": "john",
+  "firstName": "John",
+  "lastName": "Doe",
   "password": "StrongPassword123"
 }
 ```
@@ -157,7 +159,8 @@ Request body:
 Validation:
 
 - `email`: valid email, lowercased by validation.
-- `username`: 3 to 32 characters.
+- `firstName`: 1 to 64 characters.
+- `lastName`: 1 to 64 characters.
 - `password`: 8 to 32 characters.
 
 Success response:
@@ -171,8 +174,9 @@ Success response:
   "accessToken": "jwt_access_token",
   "user": {
     "email": "user@example.com",
+    "firstName": "John",
     "id": "user_uuid",
-    "username": "john"
+    "lastName": "Doe"
   }
 }
 ```
@@ -188,7 +192,6 @@ Possible errors:
 ```txt
 400 Validation error
 409 Email is already used
-409 Username is already used
 500 Internal server error
 ```
 
@@ -225,8 +228,9 @@ Success response:
   "accessToken": "jwt_access_token",
   "user": {
     "email": "user@example.com",
+    "firstName": "John",
     "id": "user_uuid",
-    "username": "john"
+    "lastName": "Doe"
   }
 }
 ```
@@ -346,8 +350,9 @@ Success response:
 {
   "user": {
     "email": "user@example.com",
+    "firstName": "John",
     "id": "user_uuid",
-    "username": "john"
+    "lastName": "Doe"
   }
 }
 ```
