@@ -1,8 +1,8 @@
-import jwt from "jsonwebtoken";
-
 import type { AuthTokenPayload } from "@/types/index.js";
 
 import { env } from "@/config/index.js";
 
+import { verifyToken } from "./verify-token.js";
+
 export const verifyRefreshToken = (token: string): AuthTokenPayload =>
-  jwt.verify(token, env.JWT_REFRESH_SECRET) as AuthTokenPayload;
+  verifyToken(token, env.JWT_REFRESH_SECRET);

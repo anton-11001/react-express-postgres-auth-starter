@@ -4,21 +4,19 @@ import { STATUS_CODES } from "@/config/index.js";
 
 import type { LoginInput } from "../validation.js";
 
-import { loginUser } from "../services/index.js";
 import {
   getRefreshTokenCookieOptions,
   REFRESH_TOKEN_COOKIE_NAME,
-} from "./cookie-options.js";
+} from "../services/cookie-options.js";
+import { loginUser } from "../services/index.js";
 
-interface LoginRequest extends Request {
-  body: LoginInput;
-}
+type LoginRequest = Request<object, object, LoginInput>;
 
 export const loginController = async (
-  request: Request,
+  request: LoginRequest,
   response: Response,
 ): Promise<void> => {
-  const authResponse = await loginUser((request as LoginRequest).body);
+  const authResponse = await loginUser(request.body);
 
   response.cookie(
     REFRESH_TOKEN_COOKIE_NAME,

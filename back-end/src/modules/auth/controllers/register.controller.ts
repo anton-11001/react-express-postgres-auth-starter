@@ -4,21 +4,19 @@ import { STATUS_CODES } from "@/config/index.js";
 
 import type { RegisterInput } from "../validation.js";
 
-import { registerUser } from "../services/index.js";
 import {
   getRefreshTokenCookieOptions,
   REFRESH_TOKEN_COOKIE_NAME,
-} from "./cookie-options.js";
+} from "../services/cookie-options.js";
+import { registerUser } from "../services/index.js";
 
-interface RegisterRequest extends Request {
-  body: RegisterInput;
-}
+type RegisterRequest = Request<object, object, RegisterInput>;
 
 export const registerController = async (
-  request: Request,
+  request: RegisterRequest,
   response: Response,
 ): Promise<void> => {
-  const authResponse = await registerUser((request as RegisterRequest).body);
+  const authResponse = await registerUser(request.body);
 
   response.cookie(
     REFRESH_TOKEN_COOKIE_NAME,

@@ -2,12 +2,12 @@ import type { Request, Response } from "express";
 
 import { STATUS_CODES } from "@/config/index.js";
 
-import { logoutUser } from "../services/index.js";
 import {
   getRefreshTokenCookieOptions,
   REFRESH_TOKEN_COOKIE_NAME,
-} from "./cookie-options.js";
-import { getRefreshTokenFromRequest } from "./get-refresh-token-from-request.js";
+} from "../services/cookie-options.js";
+import { getRefreshTokenFromRequest } from "../services/get-refresh-token-from-request.js";
+import { logoutUser } from "../services/index.js";
 
 export const logoutController = async (
   request: Request,

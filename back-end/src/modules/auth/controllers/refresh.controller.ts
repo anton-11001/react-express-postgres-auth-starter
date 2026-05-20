@@ -2,8 +2,8 @@ import type { Request, Response } from "express";
 
 import { STATUS_CODES } from "@/config/index.js";
 
+import { getRefreshTokenFromRequest } from "../services/get-refresh-token-from-request.js";
 import { refreshAccessToken } from "../services/index.js";
-import { getRefreshTokenFromRequest } from "./get-refresh-token-from-request.js";
 
 export const refreshController = async (
   request: Request,

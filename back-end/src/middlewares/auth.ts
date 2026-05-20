@@ -31,19 +31,6 @@ export const authMiddleware = (
 
   const payload = verifyAccessToken(parts[1]);
 
-  const isEmailInPayload =
-    "email" in payload && typeof payload.email === "string";
-
-  const isSubInPayload = "sub" in payload && typeof payload.sub === "string";
-
-  if (!isEmailInPayload || !isSubInPayload) {
-    logger.error(
-      "Invalid access token payload. Expected properties 'email' and 'sub' are missing.",
-    );
-
-    throw new ApiError(STATUS_CODES.UNAUTHORIZED, "Unauthorized");
-  }
-
   request.user = {
     email: payload.email,
     id: payload.sub,

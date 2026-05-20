@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import type { AuthTokenPayload } from "@/types/index.js";
+
 export const registerSchema = z.object({
   body: z.object({
     email: z.string().email().toLowerCase(),
@@ -29,6 +31,11 @@ export const refreshSchema = z.object({
   params: z.object({}).optional(),
   query: z.object({}).optional(),
 });
+
+export const authTokenPayloadSchema = z.object({
+  email: z.string(),
+  sub: z.string(),
+}) satisfies z.ZodType<AuthTokenPayload>;
 
 export const logoutSchema = refreshSchema;
 
