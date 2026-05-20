@@ -5,6 +5,12 @@ export interface CreateUserInput {
   passwordHash: string;
 }
 
+export interface UpdateUserInput {
+  email?: string;
+  firstName?: string;
+  lastName?: string;
+}
+
 export interface UserRow {
   createdAt: Date;
   email: string;

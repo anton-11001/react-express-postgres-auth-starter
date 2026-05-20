@@ -8,17 +8,20 @@ import {
 import { asyncHandler } from "@/utils/index.js";
 
 import {
+  deleteMeController,
   loginController,
   logoutController,
   meController,
   refreshController,
   registerController,
+  updateMeController,
 } from "./controllers/index.js";
 import {
   loginSchema,
   logoutSchema,
   refreshSchema,
   registerSchema,
+  updateMeSchema,
 } from "./validation.js";
 
 export const authRouter = Router();
@@ -51,3 +54,12 @@ authRouter.post(
 );
 
 authRouter.get("/me", authMiddleware, asyncHandler(meController));
+
+authRouter.patch(
+  "/me",
+  authMiddleware,
+  validate(updateMeSchema),
+  asyncHandler(updateMeController),
+);
+
+authRouter.delete("/me", authMiddleware, asyncHandler(deleteMeController));

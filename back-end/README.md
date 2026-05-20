@@ -135,6 +135,8 @@ POST /api/auth/login
 POST /api/auth/refresh
 POST /api/auth/logout
 GET  /api/auth/me
+PATCH /api/auth/me
+DELETE /api/auth/me
 ```
 
 ## Register
@@ -362,6 +364,101 @@ Possible errors:
 ```txt
 401 Missing access token
 401 Invalid access token
+500 Internal server error
+```
+
+## Update Me
+
+```txt
+PATCH /api/auth/me
+```
+
+Updates the current authenticated user.
+
+Required header:
+
+```txt
+Authorization: Bearer ACCESS_TOKEN
+```
+
+Request body:
+
+```json
+{
+  "email": "new-user@example.com",
+  "firstName": "Jane",
+  "lastName": "Doe"
+}
+```
+
+All fields are optional, but at least one field is required.
+
+Validation:
+
+- `email`: valid email, lowercased by validation.
+- `firstName`: 1 to 64 characters.
+- `lastName`: 1 to 64 characters.
+
+Success response:
+
+```txt
+200 OK
+```
+
+```json
+{
+  "user": {
+    "email": "new-user@example.com",
+    "firstName": "Jane",
+    "id": "user_uuid",
+    "lastName": "Doe"
+  }
+}
+```
+
+Possible errors:
+
+```txt
+400 Validation error
+401 Missing access token
+401 Invalid access token
+404 User not found
+409 Email is already used
+500 Internal server error
+```
+
+## Delete Me
+
+```txt
+DELETE /api/auth/me
+```
+
+Deletes the current authenticated user account, deletes the user's stored refresh tokens through the database cascade, and clears the `refreshToken` cookie.
+
+Required header:
+
+```txt
+Authorization: Bearer ACCESS_TOKEN
+```
+
+Success response:
+
+```txt
+200 OK
+```
+
+```json
+{
+  "message": "Account deleted"
+}
+```
+
+Possible errors:
+
+```txt
+401 Missing access token
+401 Invalid access token
+404 User not found
 500 Internal server error
 ```
 
