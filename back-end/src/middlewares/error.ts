@@ -6,28 +6,35 @@ import { logger } from "@/config/logger.js";
 import { STATUS_CODES } from "@/config/status-codes.js";
 import { ApiError } from "@/errors/index.js";
 
+import {
+  formatValidationErrors,
+  isErrorStatusCode,
+  normalizeLogError,
+} from "@/services/error/index.js";
+
 export const errorMiddleware = (
-  error: Error,
+  error: unknown,
   request: Request,
   response: Response,
-  _next: NextFunction,
+  next: NextFunction,
 ): void => {
   if (response.headersSent) {
     logger.error(
       {
-        err: error,
+        err: normalizeLogError(error),
         method: request.method,
         path: request.originalUrl,
       },
       "Error occurred after response headers were sent",
     );
 
+    next(error);
     return;
   }
 
   if (error instanceof ZodError) {
     response.status(STATUS_CODES.BAD_REQUEST).json({
-      errors: error.issues,
+      errors: formatValidationErrors(error),
       message: "Validation error",
     });
 
@@ -37,18 +44,27 @@ export const errorMiddleware = (
   if (error instanceof ApiError) {
     const logLevel = error.isOperational ? "warn" : "error";
 
+    const statusCode =
+      error.isOperational && isErrorStatusCode(error.statusCode)
+        ? error.statusCode
+        : STATUS_CODES.INTERNAL_SERVER_ERROR;
+
+    const message = error.isOperational
+      ? error.message
+      : "Internal server error";
+
     logger[logLevel](
       {
         err: error,
         method: request.method,
         path: request.originalUrl,
-        statusCode: error.statusCode,
+        statusCode,
       },
       "API error",
     );
 
-    response.status(error.statusCode).json({
-      message: error.message,
+    response.status(statusCode).json({
+      message,
     });
 
     return;
@@ -56,7 +72,7 @@ export const errorMiddleware = (
 
   logger.error(
     {
-      err: error,
+      err: normalizeLogError(error),
       method: request.method,
       path: request.originalUrl,
     },
