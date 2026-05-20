@@ -16,25 +16,33 @@ export const authMiddleware = (
       "Missing access token. Authorization header is not present in the request.",
     );
 
-    throw new ApiError(STATUS_CODES.UNAUTHORIZED, "Unauthorized");
+    next(new ApiError(STATUS_CODES.UNAUTHORIZED, "Unauthorized"));
+    return;
   }
 
   const parts = authorizationHeader.split(" ");
 
-  if (parts.length !== 2 || parts[0] !== "Bearer" || parts[1].length === 0) {
+  const [scheme, token] = parts;
+
+  if (parts.length !== 2 || scheme !== "Bearer" || token.length === 0) {
     logger.error(
       "Invalid access token format. Expected format: 'Bearer <token>'.",
     );
 
-    throw new ApiError(STATUS_CODES.UNAUTHORIZED, "Unauthorized");
+    next(new ApiError(STATUS_CODES.UNAUTHORIZED, "Unauthorized"));
+    return;
   }
 
-  const payload = verifyAccessToken(parts[1]);
+  try {
+    const payload = verifyAccessToken(token);
 
-  request.user = {
-    email: payload.email,
-    id: payload.sub,
-  };
+    request.user = {
+      email: payload.email,
+      id: payload.sub,
+    };
 
-  next();
+    next();
+  } catch (error) {
+    next(error);
+  }
 };
