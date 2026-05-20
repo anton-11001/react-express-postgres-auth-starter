@@ -8,8 +8,7 @@ import { REFRESH_TOKEN_COOKIE_NAME } from "./cookie-options.js";
 export const getRefreshTokenFromRequest = (
   request: RefreshTokenRequest,
 ): string => {
-  const refreshToken =
-    request.cookies[REFRESH_TOKEN_COOKIE_NAME] ?? request.body?.refreshToken;
+  const refreshToken = request.cookies[REFRESH_TOKEN_COOKIE_NAME];
 
   if (refreshToken === undefined || refreshToken.length === 0) {
     throw new ApiError(STATUS_CODES.UNAUTHORIZED, "Unauthorized", {

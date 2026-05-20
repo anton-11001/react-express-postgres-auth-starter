@@ -7,7 +7,7 @@ const DEFAULT_ENVS = {
   PORT: "8000",
 };
 
-const envSchema = z.object({
+const baseEnvSchema = z.object({
   CLIENT_URL: z.string().url().optional(),
   DATABASE_URL: z.string().url(),
   JWT_ACCESS_EXPIRES_IN: z.string().default(DEFAULT_ENVS.JWT_ACCESS_EXPIRES_IN),
@@ -21,6 +21,19 @@ const envSchema = z.object({
     .enum(DEFAULT_ENVS.NODE_ENV_ENUM)
     .default(DEFAULT_ENVS.NODE_ENV_ENUM[0]),
   PORT: z.string().default(DEFAULT_ENVS.PORT),
+});
+
+const envSchema = baseEnvSchema.superRefine((environment, context) => {
+  if (
+    environment.NODE_ENV === "production" &&
+    environment.CLIENT_URL === undefined
+  ) {
+    context.addIssue({
+      code: z.ZodIssueCode.custom,
+      message: "CLIENT_URL is required in production",
+      path: ["CLIENT_URL"],
+    });
+  }
 });
 
 export const env = envSchema.parse(process.env);

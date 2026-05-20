@@ -1,16 +1,20 @@
 import { STATUS_CODES } from "@/config/index.js";
 import { ApiError } from "@/errors/index.js";
-import { findRefreshTokenByHash } from "@/models/index.js";
-import { findUserById } from "@/modules/user/index.js";
 import {
-  createAccessToken,
-  hashToken,
-  verifyRefreshToken,
-} from "@/utils/index.js";
+  deleteExpiredRefreshTokens,
+  deleteRefreshTokenByHash,
+  findRefreshTokenByHash,
+} from "@/models/index.js";
+import { findUserById } from "@/modules/user/index.js";
+import { hashToken, verifyRefreshToken } from "@/utils/index.js";
+
+import type { AuthResponse } from "../types.js";
+
+import { createAuthResponse } from "./create-auth-response.js";
 
 export const refreshAccessToken = async (
   refreshToken: string,
-): Promise<string> => {
+): Promise<AuthResponse> => {
   const payload = verifyRefreshToken(refreshToken);
   const tokenHash = hashToken(refreshToken);
   const tokenRecord = await findRefreshTokenByHash(tokenHash);
@@ -29,8 +33,8 @@ export const refreshAccessToken = async (
     });
   }
 
-  return createAccessToken({
-    email: user.email,
-    sub: user.id,
-  });
+  await deleteRefreshTokenByHash(tokenHash);
+  await deleteExpiredRefreshTokens();
+
+  return createAuthResponse(user);
 };

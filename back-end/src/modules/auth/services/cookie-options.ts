@@ -8,6 +8,6 @@ export const REFRESH_TOKEN_COOKIE_NAME = "refreshToken";
 export const getRefreshTokenCookieOptions = (): CookieOptions => ({
   httpOnly: true,
   maxAge: parseDurationMs(env.JWT_REFRESH_EXPIRES_IN),
-  sameSite: "lax",
+  sameSite: "strict",
   secure: env.NODE_ENV === "production",
 });

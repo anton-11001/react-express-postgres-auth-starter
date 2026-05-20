@@ -1,5 +1,6 @@
 export {
   createRefreshToken,
+  deleteExpiredRefreshTokens,
   deleteRefreshTokenByHash,
   deleteRefreshTokensByUserId,
   findRefreshTokenByHash,
