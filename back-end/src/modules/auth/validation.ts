@@ -28,9 +28,15 @@ const updateMeBodySchema = z
     firstName: z.string().min(1).max(64).optional(),
     lastName: z.string().min(1).max(64).optional(),
   })
-  .refine((body) => !body.email || !body.firstName || !body.lastName, {
-    message: "At least one profile field is required",
-  });
+  .refine(
+    (body) =>
+      body.email !== undefined ||
+      body.firstName !== undefined ||
+      body.lastName !== undefined,
+    {
+      message: "At least one profile field is required",
+    },
+  );
 
 export const updateMeSchema = z.object({
   body: updateMeBodySchema,
