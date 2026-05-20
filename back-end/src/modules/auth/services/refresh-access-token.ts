@@ -1,4 +1,4 @@
-import { logger, STATUS_CODES } from "@/config/index.js";
+import { STATUS_CODES } from "@/config/index.js";
 import { ApiError } from "@/errors/index.js";
 import { findRefreshTokenByHash } from "@/models/index.js";
 import { findUserById } from "@/modules/user/index.js";
@@ -16,17 +16,17 @@ export const refreshAccessToken = async (
   const tokenRecord = await findRefreshTokenByHash(tokenHash);
 
   if (tokenRecord === null || tokenRecord.expiresAt.getTime() <= Date.now()) {
-    logger.error("Invalid or expired refresh token");
-
-    throw new ApiError(STATUS_CODES.UNAUTHORIZED, "Unauthorized");
+    throw new ApiError(STATUS_CODES.UNAUTHORIZED, "Unauthorized", {
+      logMessage: "Invalid or expired refresh token",
+    });
   }
 
   const user = await findUserById(payload.sub);
 
   if (!user) {
-    logger.error("User not found for the given refresh token");
-
-    throw new ApiError(STATUS_CODES.UNAUTHORIZED, "Unauthorized");
+    throw new ApiError(STATUS_CODES.UNAUTHORIZED, "Unauthorized", {
+      logMessage: "User not found for the given refresh token",
+    });
   }
 
   return createAccessToken({

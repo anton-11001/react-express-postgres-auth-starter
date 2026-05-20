@@ -1,6 +1,7 @@
 import type { Request, Response } from "express";
 
-import { logger, STATUS_CODES } from "@/config/index.js";
+import { STATUS_CODES } from "@/config/index.js";
+import { ApiError } from "@/errors/index.js";
 
 import { getCurrentUser } from "../services/index.js";
 
@@ -11,13 +12,9 @@ export const meController = async (
   const userId = request.user?.id;
 
   if (!userId) {
-    logger.error("Missing user ID in request");
-
-    response.status(STATUS_CODES.UNAUTHORIZED).json({
-      message: "Unauthorized",
+    throw new ApiError(STATUS_CODES.UNAUTHORIZED, "Unauthorized", {
+      logMessage: "Missing user ID in request",
     });
-
-    return;
   }
 
   const user = await getCurrentUser(userId);

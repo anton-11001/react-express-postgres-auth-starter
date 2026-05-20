@@ -40,4 +40,5 @@ export const authTokenPayloadSchema = z.object({
 export const logoutSchema = refreshSchema;
 
 export type LoginInput = z.infer<typeof loginSchema>["body"];
+export type RefreshInput = z.infer<typeof refreshSchema>["body"];
 export type RegisterInput = z.infer<typeof registerSchema>["body"];

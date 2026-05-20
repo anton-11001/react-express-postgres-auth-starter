@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
 
-import { STATUS_CODES, logger } from "@/config/index.js";
+import { STATUS_CODES } from "@/config/index.js";
 import { ApiError } from "@/errors/index.js";
 import { verifyAccessToken } from "@/utils/index.js";
 
@@ -12,11 +12,12 @@ export const authMiddleware = (
   const authorizationHeader = request.header("Authorization");
 
   if (authorizationHeader === undefined) {
-    logger.error(
-      "Missing access token. Authorization header is not present in the request.",
+    next(
+      new ApiError(STATUS_CODES.UNAUTHORIZED, "Unauthorized", {
+        logMessage:
+          "Missing access token. Authorization header is not present in the request.",
+      }),
     );
-
-    next(new ApiError(STATUS_CODES.UNAUTHORIZED, "Unauthorized"));
     return;
   }
 
@@ -25,11 +26,12 @@ export const authMiddleware = (
   const [scheme, token] = parts;
 
   if (parts.length !== 2 || scheme !== "Bearer" || token.length === 0) {
-    logger.error(
-      "Invalid access token format. Expected format: 'Bearer <token>'.",
+    next(
+      new ApiError(STATUS_CODES.UNAUTHORIZED, "Unauthorized", {
+        logMessage:
+          "Invalid access token format. Expected format: 'Bearer <token>'.",
+      }),
     );
-
-    next(new ApiError(STATUS_CODES.UNAUTHORIZED, "Unauthorized"));
     return;
   }
 
