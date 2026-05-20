@@ -11,6 +11,7 @@ import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Dialog from '@mui/material/Dialog';
 import Divider from '@mui/material/Divider';
+import Snackbar from '@mui/material/Snackbar';
 import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
 import DialogTitle from '@mui/material/DialogTitle';
@@ -58,7 +59,7 @@ export default function Page() {
 
   const [errorMsg, setErrorMsg] = useState('');
 
-  const [successMsg, setSuccessMsg] = useState('');
+  const [successSnackbarOpen, setSuccessSnackbarOpen] = useState(false);
 
   const [deleteErrorMsg, setDeleteErrorMsg] = useState('');
 
@@ -98,10 +99,13 @@ export default function Page() {
     setDeleteDialogOpen(false);
   }, []);
 
+  const handleCloseSuccessSnackbar = useCallback(() => {
+    setSuccessSnackbarOpen(false);
+  }, []);
+
   const handleUpdateProfile = handleSubmit(async (formValues) => {
     try {
       setErrorMsg('');
-      setSuccessMsg('');
 
       await updateMe({
         email: formValues.email,
@@ -111,7 +115,7 @@ export default function Page() {
 
       await checkUserSession?.();
 
-      setSuccessMsg('Profile updated');
+      setSuccessSnackbarOpen(true);
     } catch (error) {
       console.error(error);
       setErrorMsg(getErrorMessage(error));
@@ -164,8 +168,6 @@ export default function Page() {
                 </Box>
 
                 {!!errorMsg && <Alert severity="error">{errorMsg}</Alert>}
-
-                {!!successMsg && <Alert severity="success">{successMsg}</Alert>}
 
                 <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
                   <Field.Text name="firstName" label="First name" InputLabelProps={{ shrink: true }} />
@@ -237,6 +239,17 @@ export default function Page() {
           </LoadingButton>
         </DialogActions>
       </Dialog>
+
+      <Snackbar
+        open={successSnackbarOpen}
+        autoHideDuration={3000}
+        onClose={handleCloseSuccessSnackbar}
+        anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+      >
+        <Alert severity="success" variant="filled" onClose={handleCloseSuccessSnackbar}>
+          Profile updated
+        </Alert>
+      </Snackbar>
     </>
   );
 }
