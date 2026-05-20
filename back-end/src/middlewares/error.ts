@@ -5,10 +5,10 @@ import { ZodError } from "zod";
 import { logger } from "@/config/logger.js";
 import { STATUS_CODES } from "@/config/status-codes.js";
 import { ApiError } from "@/errors/index.js";
-
 import {
   formatValidationErrors,
   isErrorStatusCode,
+  logApiError,
   normalizeLogError,
 } from "@/services/error/index.js";
 
@@ -42,8 +42,6 @@ export const errorMiddleware = (
   }
 
   if (error instanceof ApiError) {
-    const logLevel = error.isOperational ? "warn" : "error";
-
     const statusCode =
       error.isOperational && isErrorStatusCode(error.statusCode)
         ? error.statusCode
@@ -53,15 +51,11 @@ export const errorMiddleware = (
       ? error.message
       : "Internal server error";
 
-    logger[logLevel](
-      {
-        err: error,
-        method: request.method,
-        path: request.originalUrl,
-        statusCode,
-      },
-      "API error",
-    );
+    logApiError(error, {
+      method: request.method,
+      path: request.originalUrl,
+      statusCode,
+    });
 
     response.status(statusCode).json({
       message,
