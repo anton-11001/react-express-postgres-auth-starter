@@ -15,6 +15,12 @@ export type SignUpParams = {
   password: string;
 };
 
+export type UpdateMeParams = {
+  email?: string;
+  firstName?: string;
+  lastName?: string;
+};
+
 /** **************************************
  * Sign in
  *************************************** */
@@ -65,6 +71,31 @@ export const signUp = async ({
     setSession(accessToken);
   } catch (error) {
     console.error('Error during sign up:', error);
+    throw error;
+  }
+};
+
+/** **************************************
+ * Update me
+ *************************************** */
+export const updateMe = async (params: UpdateMeParams): Promise<void> => {
+  try {
+    await axios.patch(endpoints.auth.updateMe, params);
+  } catch (error) {
+    console.error('Error during profile update:', error);
+    throw error;
+  }
+};
+
+/** **************************************
+ * Delete me
+ *************************************** */
+export const deleteMe = async (): Promise<void> => {
+  try {
+    await axios.delete(endpoints.auth.deleteMe);
+    await setSession(null);
+  } catch (error) {
+    console.error('Error during account deletion:', error);
     throw error;
   }
 };

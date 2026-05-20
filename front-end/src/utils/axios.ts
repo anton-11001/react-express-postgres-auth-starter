@@ -38,7 +38,9 @@ export const fetcher = async (args: string | [string, AxiosRequestConfig]) => {
 export const endpoints = {
   auth: {
     me: '/api/auth/me',
+    deleteMe: '/api/auth/me',
     signIn: '/api/auth/login',
     signUp: '/api/auth/register',
+    updateMe: '/api/auth/me',
   },
 };

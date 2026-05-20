@@ -31,7 +31,7 @@ export const CONFIG: ConfigValue = {
   },
   /**
    * Auth
-   * @method jwt | amplify | firebase | supabase | auth0
+   * @method jwt
    */
   auth: {
     method: 'jwt',
