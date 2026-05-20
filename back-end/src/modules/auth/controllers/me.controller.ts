@@ -12,7 +12,7 @@ export const meController = async (
   const userId = request.user?.id;
 
   if (!userId) {
-    throw new ApiError(STATUS_CODES.UNAUTHORIZED, "Unauthorized", {
+    throw new ApiError(STATUS_CODES.BAD_REQUEST, "Missing required info", {
       logMessage: "Missing user ID in request",
     });
   }

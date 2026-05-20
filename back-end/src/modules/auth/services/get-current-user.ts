@@ -8,7 +8,7 @@ export const getCurrentUser = async (userId: string): Promise<UserDto> => {
   const user = await findUserById(userId);
 
   if (user === null) {
-    throw new ApiError(STATUS_CODES.UNAUTHORIZED, "Unauthorized", {
+    throw new ApiError(STATUS_CODES.NOT_FOUND, "User not found", {
       logMessage: `User with ID ${userId} not found`,
     });
   }
