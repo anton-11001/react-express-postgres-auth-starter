@@ -6,9 +6,9 @@ export interface CreateUserInput {
 }
 
 export interface UpdateUserInput {
-  email?: string;
-  firstName?: string;
-  lastName?: string;
+  email: string;
+  firstName: string;
+  lastName: string;
 }
 
 export interface UserRow {

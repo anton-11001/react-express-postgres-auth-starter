@@ -391,7 +391,7 @@ Request body:
 }
 ```
 
-All fields are optional, but at least one field is required.
+All fields are required because this endpoint saves the full profile form.
 
 Validation:
 

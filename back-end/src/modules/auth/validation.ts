@@ -22,24 +22,12 @@ export const loginSchema = z.object({
   query: z.object({}).optional(),
 });
 
-const updateMeBodySchema = z
-  .object({
-    email: z.string().email().toLowerCase().optional(),
-    firstName: z.string().min(1).max(64).optional(),
-    lastName: z.string().min(1).max(64).optional(),
-  })
-  .refine(
-    (body) =>
-      body.email !== undefined ||
-      body.firstName !== undefined ||
-      body.lastName !== undefined,
-    {
-      message: "At least one profile field is required",
-    },
-  );
-
 export const updateMeSchema = z.object({
-  body: updateMeBodySchema,
+  body: z.object({
+    email: z.string().email().toLowerCase(),
+    firstName: z.string().min(1).max(64),
+    lastName: z.string().min(1).max(64),
+  }),
   params: z.object({}).optional(),
   query: z.object({}).optional(),
 });

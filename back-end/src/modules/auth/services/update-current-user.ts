@@ -14,14 +14,12 @@ export const updateCurrentUser = async (
   userId: string,
   input: UpdateUserInput,
 ): Promise<UserDto> => {
-  if (input.email) {
-    const existingUser = await findUserByEmail(input.email);
+  const existingUser = await findUserByEmail(input.email);
 
-    if (existingUser !== null && existingUser.id !== userId) {
-      throw new ApiError(STATUS_CODES.CONFLICT, "Email is already used", {
-        logMessage: `Email ${input.email} is already used`,
-      });
-    }
+  if (existingUser !== null && existingUser.id !== userId) {
+    throw new ApiError(STATUS_CODES.CONFLICT, "Email is already used", {
+      logMessage: `Email ${input.email} is already used`,
+    });
   }
 
   const user = await updateUser(userId, input);

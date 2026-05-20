@@ -14,14 +14,14 @@ export const updateUser = async (
     `
       UPDATE users
       SET
-        email = COALESCE($2, email),
-        first_name = COALESCE($3, first_name),
-        last_name = COALESCE($4, last_name),
+        email = LOWER($2),
+        first_name = $3,
+        last_name = $4,
         updated_at = NOW()
       WHERE id = $1
       RETURNING id, email, first_name, last_name, password_hash, created_at, updated_at
     `,
-    [id, input.email ?? null, input.firstName ?? null, input.lastName ?? null],
+    [id, input.email, input.firstName, input.lastName],
   );
 
   if (result.rowCount === 0) {
