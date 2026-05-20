@@ -3,7 +3,13 @@ import cors from "cors";
 import express from "express";
 import helmet from "helmet";
 
-import { connectDatabase, env, initializeDatabase, logger } from "@/config/index.js";
+import {
+  connectDatabase,
+  env,
+  initializeDatabase,
+  logger,
+  STATUS_CODES,
+} from "@/config/index.js";
 import { errorMiddleware, loggerMiddleware } from "@/middlewares/index.js";
 import { apiRouter } from "@/routes/index.js";
 
@@ -23,7 +29,16 @@ app.use(
 );
 
 app.use(loggerMiddleware);
+
 app.use("/api", apiRouter);
+
+app.use((_request, response) => {
+  response.status(STATUS_CODES.NOT_FOUND).json({
+    message: "Not Found",
+  });
+});
+
+app.use(errorMiddleware);
 
 const startServer = async (): Promise<void> => {
   await connectDatabase();
@@ -33,7 +48,5 @@ const startServer = async (): Promise<void> => {
     logger.info({ port: env.PORT }, "Server is running");
   });
 };
-
-app.use(errorMiddleware);
 
 await startServer();
