@@ -1,7 +1,7 @@
 import { STATUS_CODES } from "@/config/index.js";
 import { ApiError } from "@/errors/index.js";
 
-import type { RefreshTokenRequest } from "../types.js";
+import type { RefreshTokenRequest } from "../types/auth.js";
 
 import { REFRESH_TOKEN_COOKIE_NAME } from "./cookie-options.js";
 

@@ -1,6 +1,6 @@
 import { databasePool } from "@/config/index.js";
 
-import type { CreateUserInput, UserRow } from "../types.js";
+import type { CreateUserInput, UserRow } from "../../types/user.js";
 
 import { mapUserRow } from "./map-user-row.js";
 

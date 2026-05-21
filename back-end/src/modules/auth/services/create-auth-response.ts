@@ -1,6 +1,5 @@
 import { env } from "@/config/index.js";
-import { createRefreshToken as createRefreshTokenRecord } from "@/models/index.js";
-import { toUserDto } from "@/modules/user/index.js";
+import { createRefreshToken as createRefreshTokenRecord } from "@/modules/auth/models/index.js";
 import {
   createAccessToken,
   createRefreshToken,
@@ -8,7 +7,9 @@ import {
   parseDurationMs,
 } from "@/utils/index.js";
 
-import type { AuthResponse } from "../types.js";
+import type { AuthResponse } from "../types/auth.js";
+
+import { toUserDto } from "../user-dto.js";
 
 type UserRow = Parameters<typeof toUserDto>[0];
 

@@ -2,7 +2,7 @@ import type { Response } from "express";
 
 import { STATUS_CODES } from "@/config/index.js";
 
-import type { RefreshTokenRequest } from "../types.js";
+import type { RefreshTokenRequest } from "../types/auth.js";
 
 import {
   getRefreshTokenCookieOptions,

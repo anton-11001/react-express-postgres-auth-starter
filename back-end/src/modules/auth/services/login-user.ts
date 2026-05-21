@@ -1,11 +1,11 @@
 import { STATUS_CODES } from "@/config/index.js";
 import { ApiError } from "@/errors/index.js";
-import { findUserByEmail } from "@/modules/user/index.js";
 import { comparePassword } from "@/utils/index.js";
 
-import type { AuthResponse } from "../types.js";
+import type { AuthResponse } from "../types/auth.js";
 import type { LoginInput } from "../validation.js";
 
+import { findUserByEmail } from "../models/user/index.js";
 import { createAuthResponse } from "./create-auth-response.js";
 
 const invalidCredentialsError = new ApiError(
@@ -20,7 +20,10 @@ export const loginUser = async (input: LoginInput): Promise<AuthResponse> => {
     throw invalidCredentialsError;
   }
 
-  const isPasswordValid = await comparePassword(input.password, user.passwordHash);
+  const isPasswordValid = await comparePassword(
+    input.password,
+    user.passwordHash,
+  );
 
   if (!isPasswordValid) {
     throw invalidCredentialsError;

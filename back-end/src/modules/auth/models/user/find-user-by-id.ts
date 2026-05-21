@@ -1,6 +1,6 @@
 import { databasePool } from "@/config/index.js";
 
-import type { UserRow } from "../types.js";
+import type { UserRow } from "../../types/user.js";
 
 import { mapUserRow } from "./map-user-row.js";
 
@@ -17,7 +17,5 @@ export const findUserById = async (id: string): Promise<null | UserRow> => {
     [id],
   );
 
-  return result.rowCount === 0
-    ? null
-    : mapUserRow(result.rows[0]);
+  return result.rowCount === 0 ? null : mapUserRow(result.rows[0]);
 };

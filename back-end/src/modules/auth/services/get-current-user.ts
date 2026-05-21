@@ -1,6 +1,8 @@
 import { STATUS_CODES } from "@/config/index.js";
 import { ApiError } from "@/errors/index.js";
-import { findUserById, toUserDto } from "@/modules/user/index.js";
+
+import { findUserById } from "../models/user/index.js";
+import { toUserDto } from "../user-dto.js";
 
 type UserDto = ReturnType<typeof toUserDto>;
 

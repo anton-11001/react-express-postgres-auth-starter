@@ -1,4 +1,4 @@
-import type { UserRow } from "./types.js";
+import type { UserRow } from "./types/user.js";
 
 export interface UserDto {
   email: string;

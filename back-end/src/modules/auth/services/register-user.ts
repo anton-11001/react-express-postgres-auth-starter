@@ -1,11 +1,11 @@
 import { STATUS_CODES } from "@/config/index.js";
 import { ApiError } from "@/errors/index.js";
-import { createUser, findUserByEmail } from "@/modules/user/index.js";
 import { hashPassword } from "@/utils/index.js";
 
-import type { AuthResponse } from "../types.js";
+import type { AuthResponse } from "../types/auth.js";
 import type { RegisterInput } from "../validation.js";
 
+import { createUser, findUserByEmail } from "../models/user/index.js";
 import { createAuthResponse } from "./create-auth-response.js";
 
 export const registerUser = async (

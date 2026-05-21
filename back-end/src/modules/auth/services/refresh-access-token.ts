@@ -4,12 +4,12 @@ import {
   deleteExpiredRefreshTokens,
   deleteRefreshTokenByHash,
   findRefreshTokenByHash,
-} from "@/models/index.js";
-import { findUserById } from "@/modules/user/index.js";
+} from "@/modules/auth/models/index.js";
 import { hashToken, verifyRefreshToken } from "@/utils/index.js";
 
-import type { AuthResponse } from "../types.js";
+import type { AuthResponse } from "../types/auth.js";
 
+import { findUserById } from "../models/user/index.js";
 import { createAuthResponse } from "./create-auth-response.js";
 
 export const refreshAccessToken = async (

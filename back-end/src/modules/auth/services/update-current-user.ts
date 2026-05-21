@@ -1,12 +1,13 @@
-import type { UpdateUserInput } from "@/modules/user/types.js";
+import type { UpdateUserInput } from "@/modules/auth/types/user.js";
 
 import { STATUS_CODES } from "@/config/index.js";
 import { ApiError } from "@/errors/index.js";
+
 import {
   findUserByEmail,
-  toUserDto,
   updateUser,
-} from "@/modules/user/index.js";
+} from "../models/user/index.js";
+import { toUserDto } from "../user-dto.js";
 
 type UserDto = ReturnType<typeof toUserDto>;
 

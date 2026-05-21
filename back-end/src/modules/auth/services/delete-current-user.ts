@@ -1,6 +1,7 @@
 import { STATUS_CODES } from "@/config/index.js";
 import { ApiError } from "@/errors/index.js";
-import { deleteUserById } from "@/modules/user/index.js";
+
+import { deleteUserById } from "../models/user/index.js";
 
 export const deleteCurrentUser = async (userId: string): Promise<void> => {
   const wasDeleted = await deleteUserById(userId);
