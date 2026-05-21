@@ -5,7 +5,6 @@ import {
   authRateLimitMiddleware,
   validate,
 } from "@/middlewares/index.js";
-import { asyncHandler } from "@/utils/index.js";
 
 import {
   deleteMeController,
@@ -30,36 +29,36 @@ authRouter.post(
   "/register",
   authRateLimitMiddleware,
   validate(registerSchema),
-  asyncHandler(registerController),
+  registerController,
 );
 
 authRouter.post(
   "/login",
   authRateLimitMiddleware,
   validate(loginSchema),
-  asyncHandler(loginController),
+  loginController,
 );
 
 authRouter.post(
   "/refresh",
   authRateLimitMiddleware,
   validate(refreshSchema),
-  asyncHandler(refreshController),
+  refreshController,
 );
 
 authRouter.post(
   "/logout",
   validate(logoutSchema),
-  asyncHandler(logoutController),
+  logoutController,
 );
 
-authRouter.get("/me", authMiddleware, asyncHandler(meController));
+authRouter.get("/me", authMiddleware, meController);
 
 authRouter.patch(
   "/me",
   authMiddleware,
   validate(updateMeSchema),
-  asyncHandler(updateMeController),
+  updateMeController,
 );
 
-authRouter.delete("/me", authMiddleware, asyncHandler(deleteMeController));
+authRouter.delete("/me", authMiddleware, deleteMeController);

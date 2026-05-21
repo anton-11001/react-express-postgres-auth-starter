@@ -1,7 +1,6 @@
 import type { Request, Response } from "express";
 
 import { STATUS_CODES } from "@/config/index.js";
-import { ApiError } from "@/errors/index.js";
 
 import {
   getRefreshTokenCookieOptions,
@@ -13,15 +12,7 @@ export const deleteMeController = async (
   request: Request,
   response: Response,
 ): Promise<void> => {
-  const userId = request.user?.id;
-
-  if (!userId) {
-    throw new ApiError(STATUS_CODES.BAD_REQUEST, "Missing required info", {
-      logMessage: "Missing user ID in request",
-    });
-  }
-
-  await deleteCurrentUser(userId);
+  await deleteCurrentUser(request.user.id);
 
   response.clearCookie(
     REFRESH_TOKEN_COOKIE_NAME,

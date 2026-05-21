@@ -1,8 +1,9 @@
 import type { NextFunction, Request, Response } from "express";
+import type { ParamsDictionary } from "express-serve-static-core";
 
 interface RequestValidationData {
   body?: unknown;
-  params?: Record<string, string>;
+  params?: ParamsDictionary;
   query?: Request["query"];
 }
 

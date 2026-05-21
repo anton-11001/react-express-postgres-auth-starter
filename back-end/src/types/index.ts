@@ -1,1 +1,5 @@
-export type { AuthenticatedUser, AuthTokenPayload } from "./auth.js";
+export type {
+  AuthenticatedRequest,
+  AuthenticatedUser,
+  AuthTokenPayload,
+} from "./auth.js";
