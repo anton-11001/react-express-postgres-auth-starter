@@ -2,11 +2,11 @@ import { useMemo, useEffect, useCallback } from 'react';
 
 import { useSetState } from 'src/hooks/use-set-state';
 
-import axios, { endpoints } from 'src/utils/axios';
+import axios, { endpoints, refreshSession } from 'src/utils/axios';
 
-import { STORAGE_KEY } from './constant';
 import { AuthContext } from './auth-context';
 import { setSession, isValidToken } from './utils';
+import { STORAGE_KEY, AUTH_SESSION_EXPIRED_EVENT } from './constant';
 
 import type { AuthState } from '../types';
 
@@ -30,29 +30,46 @@ export function AuthProvider({ children }: Props) {
 
   const checkUserSession = useCallback(async () => {
     try {
-      const accessToken = sessionStorage.getItem(STORAGE_KEY);
+      let accessToken = sessionStorage.getItem(STORAGE_KEY);
 
-      if (accessToken && isValidToken(accessToken)) {
-        setSession(accessToken);
-
-        const res = await axios.get(endpoints.auth.me);
-
-        const { user } = res.data;
-
-        setState({ user: { ...user, accessToken }, loading: false });
-      } else {
+      if (!accessToken) {
         setState({ user: null, loading: false });
+        return;
       }
+
+      if (!isValidToken(accessToken)) {
+        accessToken = await refreshSession();
+      }
+
+      setSession(accessToken);
+
+      const res = await axios.get(endpoints.auth.me);
+
+      const { user } = res.data;
+      const currentAccessToken = sessionStorage.getItem(STORAGE_KEY);
+
+      setState({ user: { ...user, accessToken: currentAccessToken }, loading: false });
     } catch (error) {
       console.error(error);
+      setSession(null);
       setState({ user: null, loading: false });
     }
   }, [setState]);
 
   useEffect(() => {
+    const handleSessionExpired = () => {
+      setSession(null);
+      setState({ user: null, loading: false });
+    };
+
+    window.addEventListener(AUTH_SESSION_EXPIRED_EVENT, handleSessionExpired);
+
     checkUserSession();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+
+    return () => {
+      window.removeEventListener(AUTH_SESSION_EXPIRED_EVENT, handleSessionExpired);
+    };
+  }, [checkUserSession, setState]);
 
   // ----------------------------------------------------------------------
 

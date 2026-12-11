@@ -105,9 +105,10 @@ export const deleteMe = async (): Promise<void> => {
  *************************************** */
 export const signOut = async (): Promise<void> => {
   try {
-    await setSession(null);
+    await axios.post(endpoints.auth.logout);
   } catch (error) {
     console.error('Error during sign out:', error);
-    throw error;
+  } finally {
+    setSession(null);
   }
 };
